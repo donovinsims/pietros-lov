@@ -12,8 +12,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
-
 
 function NotFoundComponent() {
   return (
@@ -41,7 +39,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -87,8 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Pietro's Pizzeria — Order Online" },
       { name: "twitter:description", content: "Pizza, Broaster chicken, Italian dinners, sandwiches and more from Pietro's Pizzeria in Roscoe, IL." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e1bf53f-6fed-4563-93ed-6a3acb05c7b9/id-preview-1c2641ac--3e919828-abf9-4672-92b3-f284021c9a9c.lovable.app-1783991475899.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3e1bf53f-6fed-4563-93ed-6a3acb05c7b9/id-preview-1c2641ac--3e919828-abf9-4672-92b3-f284021c9a9c.lovable.app-1783991475899.png" },
+      { property: "og:image", content: "/icon-512.png" },
+      { name: "twitter:image", content: "/icon-512.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

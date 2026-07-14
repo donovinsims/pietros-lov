@@ -1,10 +1,34 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# Agent Instructions
+
+## Deployment
+
+This project deploys to **Vercel** via the connected Git repository.
+
+- **Repo**: `https://github.com/donovinsims/pietros-lov`
+- **Framework**: TanStack Start (SSR via Nitro)
+- **Deployment**: Automatic on push to the connected branch
+
+### Vercel CLI
+
+```bash
+# Link to existing project
+vercel link
+
+# Pull env vars locally
+vercel env pull .env.local
+
+# Deploy manually
+vercel deploy
+```
+
+### Environment Variables
+
+Set via Vercel Dashboard → Project → Settings → Environment Variables.
+Client-side vars must be prefixed with `VITE_`.
+Server-side vars are available in Nitro server functions.
+
+### Build
+
+```bash
+bun run build   # produces .output/ (Nitro build)
+```

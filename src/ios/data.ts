@@ -17,6 +17,7 @@ export const CATEGORIES = [
   "Sandwiches",
   "Dinners",
   "Desserts",
+  "Family / Party Trays",
   "Lunch",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -51,6 +52,7 @@ const CATEGORY_IMG: Record<Category, string> = {
   Sandwiches: IMG_SANDWICH,
   Dinners: IMG_PASTA,
   Desserts: IMG_DESSERT,
+  "Family / Party Trays": IMG_PASTA,
   Lunch: IMG_LUNCH,
 };
 const img = (i: number) => POOL[i % POOL.length];

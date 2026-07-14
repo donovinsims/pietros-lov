@@ -5,6 +5,7 @@ import { Heart, ChevronLeft, Star, Minus, Plus, Clock, Check } from "lucide-reac
 import { motion } from "motion/react";
 import { Phone } from "@/ios/ui";
 import { useMenu, type MenuItem } from "@/hooks/useMenu";
+import { findMenuItem } from "@/lib/menu-items";
 import { getOptionsFor, priceFor } from "@/ios/options";
 
 const productSearchSchema = z.object({
@@ -21,7 +22,7 @@ function ProductPage() {
   const router = useRouter();
   const { items: PIZZAS, isLoading } = useMenu();
   const p = useMemo<MenuItem | undefined>(
-    () => PIZZAS.find((x) => x.id === id) ?? PIZZAS[0],
+    () => findMenuItem(PIZZAS, id),
     [id, PIZZAS],
   );
   const optionGroups = useMemo(() => (p ? getOptionsFor(p as any) : []), [p]);
