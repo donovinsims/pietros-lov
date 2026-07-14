@@ -1,0 +1,14 @@
+{
+  "tools": {
+    "headroom_*": false
+  },
+  "agent": {
+    "headroom": {
+      "description": "headroom operations",
+      "mode": "subagent",
+      "tools": {
+        "headroom_*": true
+      }
+    }
+  }
+}
