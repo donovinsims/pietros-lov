@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Heart,
   User,
+  BookOpen,
   type LucideIcon,
 } from "lucide-react";
 import { type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, forwardRef } from "react";
@@ -86,6 +87,7 @@ export function LargeTitle({ title, subtitle }: { title: string; subtitle?: stri
 type Tab = { to: string; label: string; icon: LucideIcon };
 const TABS: Tab[] = [
   { to: "/", label: "Home", icon: Home },
+  { to: "/menu", label: "Menu", icon: BookOpen },
   { to: "/orders", label: "Orders", icon: ClipboardList },
   { to: "/favorites", label: "Favorites", icon: Heart },
   { to: "/profile", label: "Profile", icon: User },
