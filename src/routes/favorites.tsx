@@ -35,7 +35,7 @@ function FavoritesPage() {
         ) : (
           <div className="px-4 grid grid-cols-2 gap-3">
             {items.map((p) => (
-              <Link key={p.id} to="/product" className="ios-press-scale">
+              <Link key={p.id} to="/product" search={{ id: p.id }} className="ios-press-scale">
                 <Card>
                   <div className="relative">
                     <img src={p.image} alt={p.name} className="w-full h-32 object-cover" />

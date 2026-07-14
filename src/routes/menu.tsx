@@ -1,38 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Phone, NavBar, LargeTitle, Page, Card, TabBar } from "@/ios/ui";
-import { CATEGORIES, type Category } from "@/ios/data";
+import { CATEGORIES } from "@/ios/data";
 import { useMenu, type MenuItem } from "@/hooks/useMenu";
 import { useState } from "react";
-
-/* ── Static supplements: items not yet in Supabase ──────────────── */
-type StaticItem = {
-  id: string;
-  name: string;
-  price: number;
-  description: string;
-  category: Category;
-};
-
-const STATIC_SUPPLEMENTS: StaticItem[] = [
-  // ── Family / Party Trays (24 hr notice) ──
-  { id: "tray-full-lasagna", name: "Full Tray · Lasagna", price: 85, description: "Serves 16–20. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-full-ravioli", name: "Full Tray · Meat/Cheese Ravioli", price: 85, description: "Serves 16–20. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-full-tortellini", name: "Full Tray · Meat Tortellini", price: 85, description: "Serves 16–20. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-full-spaghetti", name: "Full Tray · Spaghetti/Mostaccioli", price: 65, description: "Serves 16–20. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-half-lasagna", name: "Half Tray · Lasagna", price: 45, description: "Serves 8–10. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-half-ravioli", name: "Half Tray · Meat/Cheese Ravioli", price: 45, description: "Serves 8–10. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-half-tortellini", name: "Half Tray · Meat Tortellini", price: 45, description: "Serves 8–10. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-half-spaghetti", name: "Half Tray · Spaghetti/Mostaccioli", price: 35, description: "Serves 8–10. Includes salad & bread.", category: "Dinners" },
-  { id: "tray-beef-lb", name: "Pietro's Italian Beef (per lb)", price: 12.50, description: "By the pound.", category: "Sandwiches" },
-  { id: "tray-salad-full", name: "Pietro's Salad · Full", price: 34, description: "Full tray of our signature Italian chopped salad.", category: "Dinners" },
-  { id: "tray-salad-half", name: "Pietro's Salad · Half", price: 18, description: "Half tray of our signature Italian chopped salad.", category: "Dinners" },
-];
 
 const ALL_CATEGORIES = ["All", ...CATEGORIES] as const;
 type FilterCategory = (typeof ALL_CATEGORIES)[number];
 
-function matchesCategory(item: MenuItem | StaticItem, cat: FilterCategory): boolean {
+function matchesCategory(item: MenuItem, cat: FilterCategory): boolean {
   if (cat === "All") return true;
   return item.category === cat;
 }
@@ -43,12 +19,7 @@ function MenuPage() {
   const [cat, setCat] = useState<FilterCategory>("All");
   const { items: supabaseItems, isLoading } = useMenu();
 
-  // Merge Supabase items with static supplements (avoid duplicates by id)
-  const supabaseIds = new Set(supabaseItems.map((i) => i.id));
-  const allItems: (MenuItem | StaticItem)[] = [
-    ...supabaseItems,
-    ...STATIC_SUPPLEMENTS.filter((s) => !supabaseIds.has(s.id)),
-  ];
+  const allItems = supabaseItems;
 
   const filtered = allItems.filter((item) => matchesCategory(item, cat));
 
